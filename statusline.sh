@@ -861,7 +861,7 @@ level() { # level PCT WARN_AT BAD_AT -> LVL holds OK, WARN or BAD's colour
 #   GTA VI     gta-vi (sunset gradient, deep violet to warm yellow, spread over
 #              however many segments show), gta-vi-classic (five flat colours),
 #              gta-vi-pastel (the same five, softened)
-#   Matrix     matrix (greens, with a fade at the edge), matrix-minimal (black
+#   Matrix     matrix (dark greens, green text), matrix-minimal (black
 #              fills, green text)
 #   Greyscale  greyscale-minimal (dark greys), greyscale-light (light greys)
 #   Broncos    broncos-classic (team orange and navy, alternating)
@@ -890,7 +890,7 @@ case "$THEME" in
   catppuccin)       THEME_BG=(FAB387 F9E2AF A6E3A1 74C7EC B4BEFE) ;;
   gruvbox-rainbow)  THEME_BG=(D79921 689D6A 458588 665C54 3C3836); T_FGL="251 241 199" ;;
   tokyo-night)      THEME_BG=(769FF0 394260 212736 1D2230 1A1B26); T_FGL="227 229 229"
-                    PL_SEP="$PL_R"; T_LEAD="░▒▓"; T_LEAD_W=3 ;;
+                    PL_SEP="$PL_R" ;;
   # Faded: a real palette lightened toward white by T_FADE percent (the soft,
   # washed look), and fixed, so STATUSLINE_THEME_ALPHA does not apply.
   # Cornell brand rules (brand.cornell.edu/design-center/colors), WCAG AA text pairings:
@@ -916,8 +916,7 @@ case "$THEME" in
   # Solid, no fade.
   greyscale-minimal) THEME_BG=(2E2E2E 3A3A3A 464646 525252 5E5E5E); T_FGL="222 222 222"; T_SOLID=true ;;
   greyscale-light)  THEME_BG=(F2F2F2 E3E3E3 D4D4D4 C5C5C5 B6B6B6); T_SOLID=true ;;
-  matrix)           THEME_BG=(031A0A 052B10 073D17 0A4F1E 0D6126); T_FGL="90 255 130"; T_SOLID=true
-                    T_LEAD="░▒▓"; T_LEAD_W=3; T_LEAD_FG="40 200 80" ;;
+  matrix)           THEME_BG=(031A0A 052B10 073D17 0A4F1E 0D6126); T_FGL="90 255 130"; T_SOLID=true ;;
   matrix-minimal)   THEME_BG=(0A0A0A 131313 0C150C 1A1A1A 0E110E); T_FGL="70 255 110"; T_SOLID=true ;;
 esac
 if ! $T_BRAND && [[ "${STATUSLINE_THEME_FADE:-}" =~ ^[0-9]+$ ]]; then   # extra wash, on top of the theme's own

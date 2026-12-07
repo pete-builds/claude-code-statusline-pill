@@ -129,6 +129,9 @@ ALL_THEMES=$($THEME_CLI names)
 check "theme list is not silently empty"  "$([ "$(printf '%s\n' "$ALL_THEMES" | wc -l | tr -d ' ')" -ge 15 ] && echo yes || echo no)" "yes"
 for th in $ALL_THEMES; do
   out=$(theme_render "$th")
+  # Nothing may sit left of the pill: the first visible character is its own left cap
+  # (a shade lead-in on tokyo-night and matrix read as a stray artifact).
+  check "theme $th: starts at the pill cap" "$(printf '%s' "$out" | head -n 1 | sed 's/\x1b\[[0-9;]*m//g' | head -c 3 | od -An -tx1 | tr -d ' \n')" "ee82b6"
   check "theme $th: one line"            "$(printf '%s\n' "$out" | wc -l | tr -d ' ')" "1"
   min_fills=4; [ "$th" = cornell ] && min_fills=3   # cornell is the brand palette: Carnelian plus two grays
   [ "$th" = broncos-classic ] && min_fills=2        # the team's two colours, alternating
