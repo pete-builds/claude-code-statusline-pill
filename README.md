@@ -60,6 +60,38 @@ Every theme, rendered with JetBrains Mono Nerd Font. Pick one with
 
 ![matrix-minimal](docs/themes/matrix-minimal.png)
 
+### More examples
+
+The default theme in other situations and styles.
+
+A busy session: context and the 5-hour limit near full turn amber and red.
+
+![busy](docs/examples/busy.png)
+
+A gateway session (`ANTHROPIC_BASE_URL` set): the gateway is named and an estimated cost appears.
+
+![gateway](docs/examples/gateway.png)
+
+An API key session: the key's last four characters and the real session cost.
+
+![api-key](docs/examples/api-key.png)
+
+`STATUSLINE_STYLE=chips`: separate chips spread across the line.
+
+![style-chips](docs/examples/style-chips.png)
+
+`STATUSLINE_STYLE=chips` with `STATUSLINE_PILL_CAPS=round`: rounded chips (needs a Nerd Font).
+
+![style-round](docs/examples/style-round.png)
+
+`STATUSLINE_STYLE=plain`: coloured text only, for terminals without a Nerd Font.
+
+![style-plain](docs/examples/style-plain.png)
+
+`STATUSLINE_THEME_FADE=40` on `nord`: any theme washed toward white.
+
+![fade](docs/examples/fade.png)
+
 ## Install
 
 ### Option 1: point Claude Code at this repo (recommended)
