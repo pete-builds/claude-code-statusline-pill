@@ -13,6 +13,53 @@ Each group is its own colour segment, joined by powerline arrows. There are 20+
 themes (Tokyo Night, Catppuccin, Nord, Dracula, Gruvbox and more), and a
 `plain` style for terminals without a Nerd Font.
 
+## Themes gallery
+
+Every theme, rendered with JetBrains Mono Nerd Font. Pick one with
+`~/.claude/statusline-theme.sh set NAME`.
+
+![default](docs/themes/default.png)
+
+![gta-vi](docs/themes/gta-vi.png)
+
+![gta-vi-classic](docs/themes/gta-vi-classic.png)
+
+![gta-vi-pastel](docs/themes/gta-vi-pastel.png)
+
+![pastel-powerline](docs/themes/pastel-powerline.png)
+
+![catppuccin](docs/themes/catppuccin.png)
+
+![gruvbox-rainbow](docs/themes/gruvbox-rainbow.png)
+
+![tokyo-night](docs/themes/tokyo-night.png)
+
+![cornell](docs/themes/cornell.png)
+
+![evergreen](docs/themes/evergreen.png)
+
+![broncos-classic](docs/themes/broncos-classic.png)
+
+![nord](docs/themes/nord.png)
+
+![dracula](docs/themes/dracula.png)
+
+![solarized](docs/themes/solarized.png)
+
+![rose-pine](docs/themes/rose-pine.png)
+
+![monokai](docs/themes/monokai.png)
+
+![one-dark](docs/themes/one-dark.png)
+
+![greyscale-minimal](docs/themes/greyscale-minimal.png)
+
+![greyscale-light](docs/themes/greyscale-light.png)
+
+![matrix](docs/themes/matrix.png)
+
+![matrix-minimal](docs/themes/matrix-minimal.png)
+
 ## Install
 
 ### Option 1: point Claude Code at this repo (recommended)
@@ -152,32 +199,7 @@ every render, so changes show on the next refresh with no restart):
 
 A pick applies to every Claude Code window on the machine until `reset`.
 
-<details>
-<summary>See every theme</summary>
-
-![default](docs/themes/default.png)
-![gta-vi](docs/themes/gta-vi.png)
-![gta-vi-classic](docs/themes/gta-vi-classic.png)
-![gta-vi-pastel](docs/themes/gta-vi-pastel.png)
-![pastel-powerline](docs/themes/pastel-powerline.png)
-![catppuccin](docs/themes/catppuccin.png)
-![gruvbox-rainbow](docs/themes/gruvbox-rainbow.png)
-![tokyo-night](docs/themes/tokyo-night.png)
-![cornell](docs/themes/cornell.png)
-![evergreen](docs/themes/evergreen.png)
-![broncos-classic](docs/themes/broncos-classic.png)
-![nord](docs/themes/nord.png)
-![dracula](docs/themes/dracula.png)
-![solarized](docs/themes/solarized.png)
-![rose-pine](docs/themes/rose-pine.png)
-![monokai](docs/themes/monokai.png)
-![one-dark](docs/themes/one-dark.png)
-![greyscale-minimal](docs/themes/greyscale-minimal.png)
-![greyscale-light](docs/themes/greyscale-light.png)
-![matrix](docs/themes/matrix.png)
-![matrix-minimal](docs/themes/matrix-minimal.png)
-
-</details>
+Every theme is shown in the [gallery](#themes-gallery) at the top.
 
 ### PR and CI chip
 
