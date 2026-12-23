@@ -290,6 +290,9 @@ esac
 
 if (( CTX_WIN_SIZE >= 1000000 )); then
   CTX_WIN_LABEL="1M";  DECISION="P1_trusted";   EFFECTIVE_WIN=1000000
+elif (( CTX_WIN_SIZE > 200000 )); then
+  # Only a reported 200K is in doubt (#34143); any size between is real.
+  CTX_WIN_LABEL="$(( CTX_WIN_SIZE / 1000 ))K"; DECISION="P1_reported"; EFFECTIVE_WIN=$CTX_WIN_SIZE
 elif [[ "$EXCEEDS_200K" == "true" ]]; then
   CTX_WIN_LABEL="1M";  DECISION="P2_exceeds";   EFFECTIVE_WIN=1000000
 elif [[ "$CUR_USAGE_PRESENT" == "true" ]] && (( CUR_USAGE_SUM > 200000 )); then
@@ -297,7 +300,9 @@ elif [[ "$CUR_USAGE_PRESENT" == "true" ]] && (( CUR_USAGE_SUM > 200000 )); then
 elif [[ "$MODEL_SUPPORTS_1M" == "true" ]] && [[ -n "$RL_5H_PCT" ]] && [[ "$RL_5H_PCT" != "null" ]]; then
   CTX_WIN_LABEL="1M*"; DECISION="P4_heuristic"; EFFECTIVE_WIN=1000000
 else
-  CTX_WIN_LABEL="200K"; DECISION="fallback_200k"; EFFECTIVE_WIN=200000
+  EFFECTIVE_WIN=200000; DECISION="fallback_200k"
+  (( CTX_WIN_SIZE > 0 )) && { EFFECTIVE_WIN=$CTX_WIN_SIZE; DECISION="fallback_reported"; }
+  CTX_WIN_LABEL="$(( EFFECTIVE_WIN / 1000 ))K"
 fi
 
 # ─── Debug log (for retiring P4 when #34143 closes) ──────────────────────────
@@ -687,26 +692,17 @@ OUT_FMT=$(fmt_tokens "$OUT_TOKENS")
 
 
 # ─── Context percentage ──────────────────────────────────────────────────────
-# When EFFECTIVE_WIN was inferred 1M but JSON reports 200K (bug #34143), the
-# precomputed used_percentage is calculated against 200K and is therefore
-# inflated. Recompute locally from current_usage token sum against 1M.
-# Otherwise trust used_percentage. On 200K sessions, scale by the ~85%
-# auto-compact threshold so the number reads 100% at true full. The 1M
-# auto-compact threshold is undocumented, so skip scaling there.
-if (( EFFECTIVE_WIN == 1000000 )) && (( CTX_WIN_SIZE < 1000000 )); then
-  if [[ "$CUR_USAGE_PRESENT" == "true" ]]; then
-    RAW_PCT=$(( CUR_USAGE_SUM * 100 / 1000000 ))
-  else
-    RAW_PCT=0
-  fi
+# Tokens in use against the model's whole context window, so it agrees with the
+# token count and window label beside it. Not used_percentage: Claude Code
+# measures that against the auto-compact window, which can be far smaller
+# (307k tokens read 77% on a 1M model compacting at 400k). It is only the
+# fallback for a session JSON that carries no token counts.
+if [[ "$CUR_USAGE_PRESENT" == "true" ]]; then
+  PCT=$(( (CUR_USAGE_SUM * 100 + EFFECTIVE_WIN / 2) / EFFECTIVE_WIN ))
 else
-  RAW_PCT=$(printf '%.0f' "$USED_PCT" 2>/dev/null || echo 0)
-  [[ -z "$RAW_PCT" ]] && RAW_PCT=0
-fi
-if (( EFFECTIVE_WIN == 1000000 )); then
-  PCT=$RAW_PCT
-else
-  PCT=$(( RAW_PCT * 100 / 85 ))
+  PCT=$(printf '%.0f' "$USED_PCT" 2>/dev/null || echo 0)
+  # Measured against the reported window; rescale when a larger one was inferred.
+  (( CTX_WIN_SIZE > 0 && CTX_WIN_SIZE < EFFECTIVE_WIN )) && PCT=$(( PCT * CTX_WIN_SIZE / EFFECTIVE_WIN ))
 fi
 (( PCT > 100 )) && PCT=100
 

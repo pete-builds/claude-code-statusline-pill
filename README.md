@@ -389,6 +389,10 @@ absent or stale, so leaving it unwired costs nothing.
 
 ### Context percentage colors
 
+The percentage is tokens in use against the model's whole context window, the same
+two numbers shown beside it. Claude Code may compact the conversation earlier than
+100%, depending on your `autoCompactWindow` setting.
+
 - Green: normal
 - Yellow (70%+): approaching the limit, start wrapping up the current task
 - Red (90%+): near the limit, time to manage context
