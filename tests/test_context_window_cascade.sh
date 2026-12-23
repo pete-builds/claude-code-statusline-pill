@@ -73,5 +73,13 @@ out=$(render_context "$(make_json "Haiku 4.5" 200000 60 false 100000 0 0 false f
 # No token counts in the JSON: used_percentage is all there is.
 out=$(render_context "$(make_json "Opus 5.6" 1000000 7 false 0 0 0 true true)")
 [[ "$out" == *" 7% "* ]] || { echo "FAIL percent without counts: got $out"; exit 1; }
+# A window that is neither 200K nor 1M is used as reported.
+out=$(render_context "$(make_json "Small" 128000 94 false 120000 0 0 false false)")
+[[ "$out" == *" 94% 120k/128K"* ]] || { echo "FAIL 128K window: got $out"; exit 1; }
+out=$(render_context "$(make_json "Mid" 500000 60 true 250000 0 0 false true)")
+[[ "$out" == *" 50% 250k/500K"* ]] || { echo "FAIL 500K window: got $out"; exit 1; }
+# No counts, 200K reported but 1M inferred: 60% of 200K is 12% of 1M.
+out=$(render_context "$(make_json "Opus 4.8" 200000 60 false 0 0 0 true true)")
+[[ "$out" == *" 12% "*"1M* "* ]] || { echo "FAIL rescaled percent: got $out"; exit 1; }
 
 echo "PASS: context window cascade (P1, P2, P3, P4, P4-fable/opus48, fallback) and percent"

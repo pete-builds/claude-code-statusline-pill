@@ -290,6 +290,9 @@ esac
 
 if (( CTX_WIN_SIZE >= 1000000 )); then
   CTX_WIN_LABEL="1M";  DECISION="P1_trusted";   EFFECTIVE_WIN=1000000
+elif (( CTX_WIN_SIZE > 200000 )); then
+  # Only a reported 200K is in doubt (#34143); any size between is real.
+  CTX_WIN_LABEL="$(( CTX_WIN_SIZE / 1000 ))K"; DECISION="P1_reported"; EFFECTIVE_WIN=$CTX_WIN_SIZE
 elif [[ "$EXCEEDS_200K" == "true" ]]; then
   CTX_WIN_LABEL="1M";  DECISION="P2_exceeds";   EFFECTIVE_WIN=1000000
 elif [[ "$CUR_USAGE_PRESENT" == "true" ]] && (( CUR_USAGE_SUM > 200000 )); then
@@ -297,7 +300,9 @@ elif [[ "$CUR_USAGE_PRESENT" == "true" ]] && (( CUR_USAGE_SUM > 200000 )); then
 elif [[ "$MODEL_SUPPORTS_1M" == "true" ]] && [[ -n "$RL_5H_PCT" ]] && [[ "$RL_5H_PCT" != "null" ]]; then
   CTX_WIN_LABEL="1M*"; DECISION="P4_heuristic"; EFFECTIVE_WIN=1000000
 else
-  CTX_WIN_LABEL="200K"; DECISION="fallback_200k"; EFFECTIVE_WIN=200000
+  EFFECTIVE_WIN=200000; DECISION="fallback_200k"
+  (( CTX_WIN_SIZE > 0 )) && { EFFECTIVE_WIN=$CTX_WIN_SIZE; DECISION="fallback_reported"; }
+  CTX_WIN_LABEL="$(( EFFECTIVE_WIN / 1000 ))K"
 fi
 
 # ─── Debug log (for retiring P4 when #34143 closes) ──────────────────────────
@@ -696,6 +701,8 @@ if [[ "$CUR_USAGE_PRESENT" == "true" ]]; then
   PCT=$(( (CUR_USAGE_SUM * 100 + EFFECTIVE_WIN / 2) / EFFECTIVE_WIN ))
 else
   PCT=$(printf '%.0f' "$USED_PCT" 2>/dev/null || echo 0)
+  # Measured against the reported window; rescale when a larger one was inferred.
+  (( CTX_WIN_SIZE > 0 && CTX_WIN_SIZE < EFFECTIVE_WIN )) && PCT=$(( PCT * CTX_WIN_SIZE / EFFECTIVE_WIN ))
 fi
 (( PCT > 100 )) && PCT=100
 
