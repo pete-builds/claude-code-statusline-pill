@@ -687,26 +687,15 @@ OUT_FMT=$(fmt_tokens "$OUT_TOKENS")
 
 
 # ─── Context percentage ──────────────────────────────────────────────────────
-# When EFFECTIVE_WIN was inferred 1M but JSON reports 200K (bug #34143), the
-# precomputed used_percentage is calculated against 200K and is therefore
-# inflated. Recompute locally from current_usage token sum against 1M.
-# Otherwise trust used_percentage. On 200K sessions, scale by the ~85%
-# auto-compact threshold so the number reads 100% at true full. The 1M
-# auto-compact threshold is undocumented, so skip scaling there.
-if (( EFFECTIVE_WIN == 1000000 )) && (( CTX_WIN_SIZE < 1000000 )); then
-  if [[ "$CUR_USAGE_PRESENT" == "true" ]]; then
-    RAW_PCT=$(( CUR_USAGE_SUM * 100 / 1000000 ))
-  else
-    RAW_PCT=0
-  fi
+# Tokens in use against the model's whole context window, so it agrees with the
+# token count and window label beside it. Not used_percentage: Claude Code
+# measures that against the auto-compact window, which can be far smaller
+# (307k tokens read 77% on a 1M model compacting at 400k). It is only the
+# fallback for a session JSON that carries no token counts.
+if [[ "$CUR_USAGE_PRESENT" == "true" ]]; then
+  PCT=$(( (CUR_USAGE_SUM * 100 + EFFECTIVE_WIN / 2) / EFFECTIVE_WIN ))
 else
-  RAW_PCT=$(printf '%.0f' "$USED_PCT" 2>/dev/null || echo 0)
-  [[ -z "$RAW_PCT" ]] && RAW_PCT=0
-fi
-if (( EFFECTIVE_WIN == 1000000 )); then
-  PCT=$RAW_PCT
-else
-  PCT=$(( RAW_PCT * 100 / 85 ))
+  PCT=$(printf '%.0f' "$USED_PCT" 2>/dev/null || echo 0)
 fi
 (( PCT > 100 )) && PCT=100
 
