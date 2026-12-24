@@ -143,9 +143,19 @@ show as boxes or question marks.
   `JetBrainsMono Nerd Font Mono` in the config file.
 - **VS Code terminal:** set `terminal.integrated.fontFamily` to
   `'JetBrainsMono Nerd Font Mono'`.
+- **Konsole:** Settings > Edit Current Profile > Appearance > Font > Choose,
+  pick **JetBrainsMono Nerd Font Mono**.
+- **GNOME Terminal:** Preferences > your profile > Text > Custom font, pick
+  **JetBrainsMono Nerd Font Mono**.
 
 Open a new window, run `./setup.sh --check`, and each bracket in the glyph test
 should hold one clean symbol. Then start `claude`.
+
+**Dots or boxes to the left of the pill** mean the terminal font has no blank
+braille cell (U+2800). The script pads with that character to centre the pill,
+because Claude Code strips leading spaces. A font without it falls back to one
+that may draw it as faint dots. Switch to the Nerd Font, or set
+`STATUSLINE_CENTER=0` to keep the pill flush left with no padding.
 
 No Nerd Font wanted? Put `STATUSLINE_STYLE=plain` in `~/.claude/statusline.env`.
 
